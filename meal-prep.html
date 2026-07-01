@@ -293,18 +293,29 @@
                     </div>
 
                     <!-- Generate Button with Animation -->
-                    <button onclick="triggerMealPlanGeneration()"
-                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-md shadow-emerald-200 dark:shadow-none transition duration-150 flex items-center justify-center gap-2">
-                        <svg id="spinnerIcon" class="animate-spin h-4 w-4 text-white hidden" fill="none"
-                            viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
-                            </circle>
-                            <path class="opacity-75" fill="currentColor"
-                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                            </path>
-                        </svg>
-                        <span id="generateButtonText">Generate Optimized Plan</span>
-                    </button>
+                    <div class="space-y-2">
+                        <button onclick="triggerMealPlanGeneration()"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-md shadow-emerald-200 dark:shadow-none transition duration-150 flex items-center justify-center gap-2">
+                            <svg id="spinnerIcon" class="animate-spin h-4 w-4 text-white hidden" fill="none"
+                                viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                                </circle>
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                </path>
+                            </svg>
+                            <span id="generateButtonText">Generate Optimized Plan</span>
+                        </button>
+                        
+                        <!-- Quick Save current dynamic state trigger button visible if active plan detected -->
+                        <button id="sidebarQuickSaveBtn" onclick="switchTab('history'); SaveManager.saveCurrentPlanToBrowser();"
+                            class="hidden w-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-800 dark:bg-slate-800/40 dark:border-slate-750 dark:hover:bg-slate-800 dark:text-slate-100 font-extrabold text-xs py-2 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-450" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                            </svg>
+                            Save This Plan
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Diagnostics & Plant Diversity Panel -->
@@ -441,6 +452,8 @@
                     <button id="tab-prep" onclick="switchTab('prep')"
                         class="flex-grow sm:flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 tab-transition whitespace-nowrap">Prep
                         Blueprint</button>
+                    <button id="tab-history" onclick="switchTab('history')"
+                        class="flex-grow sm:flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 tab-transition whitespace-nowrap">Saved Plans & History</button>
                 </div>
 
                 <!-- TAB CONTENT: CALENDAR PLANNER -->
@@ -612,6 +625,147 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- TAB CONTENT: SAVED PLANS & HISTORY -->
+                <div id="content-history" class="hidden space-y-6">
+                    
+                    <!-- Save Current Active Plan (Shown dynamically only if generatedPlan exists) -->
+                    <div id="historySaveCurrentCard" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors duration-300">
+                        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-black text-sm text-slate-900 dark:text-white">Save Current Generated Meal Plan</h3>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Persist this blueprint for daily references or future modifications</p>
+                            </div>
+                            <span class="text-xs font-black text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-800/65">Active Plan Detected</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Plan Name *</label>
+                                <input type="text" id="historyPlanNameInput" placeholder="My Ancestral Meal Plan"
+                                    class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Short Description / Notes</label>
+                                <input type="text" id="historyPlanDescInput" placeholder="Budget targets, fast-day options, etc."
+                                    class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300">
+                            </div>
+                        </div>
+
+                        <!-- Info local-first backing notice -->
+                        <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-xl p-4 flex gap-3">
+                            <div class="text-amber-600 dark:text-amber-450 mt-0.5 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-amber-950 dark:text-amber-400 uppercase tracking-wide">📦 Prevent Loss via Local Downloads</h4>
+                                <p class="text-[11px] text-amber-700 dark:text-amber-300 mt-1 leading-relaxed">Local Browser Storage is highly persistent but resides solely on this specific browser. We strongly encourage you to click <strong>Download Backup</strong> to save an immutable offline JSON copy of your meal plans to keep them 100% portable and protected.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+                            <button onclick="SaveManager.saveCurrentPlanToBrowser()"
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-md transition duration-150 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                                </svg>
+                                Save to Browser Database
+                            </button>
+                            <button onclick="SaveManager.downloadCurrentPlanAsJSON()"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-md transition duration-150 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                Download Local copy (.json)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cloud JSON Sync & Backup Upload -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors duration-300">
+                            <h3 class="font-black text-sm text-slate-900 dark:text-white">Upload / Restore Local JSON Plan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Restore any previous downloaded meal plan instantly back into the interactive database calendars, checklists, and diagnostics panels.</p>
+                            
+                            <div class="flex items-center gap-3">
+                                <label class="relative flex-grow flex flex-col items-center justify-center border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 bg-slate-50 dark:bg-slate-950/40 rounded-xl p-6 cursor-pointer group transition-all duration-300">
+                                    <div class="flex flex-col items-center justify-center text-center space-y-2">
+                                        <svg class="w-8 h-8 text-slate-400 dark:text-slate-500 group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                        </svg>
+                                        <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Click to locate backup file</p>
+                                        <p class="text-[10px] text-slate-400 dark:text-slate-500">Only .json files exported from this application are accepted</p>
+                                    </div>
+                                    <input type="file" id="historyUploadFileInput" accept=".json" onchange="SaveManager.handlePlanJSONUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Status Quick Info -->
+                        <div class="bg-slate-900 border border-slate-800 dark:bg-[#0d1527] dark:border-slate-800 rounded-2xl p-6 text-white flex flex-col justify-between shadow-sm">
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full inline-block"></span>
+                                    Backup & History Check
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed">
+                                    Restoring a plan immediately sets your blueprint configuration widgets, synchronizes nutritional target progress meters, triggers crop collision filters, and overlays prep checklists.
+                                </p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-3 mt-4 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 font-medium">Browser Database Size:</span>
+                                <strong id="historyStoragePlansCount" class="text-emerald-400 font-black">0 Plans</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- List of Saved Generation Runs -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors duration-300">
+                        <div class="border-b border-slate-100 dark:border-slate-800 pb-3 flex justify-between items-center flex-wrap gap-2">
+                            <div>
+                                <h3 class="font-black text-sm text-slate-900 dark:text-white">Meal Plan Generation History</h3>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">List of saved generation runs and uploaded snapshots cached on this browser</p>
+                            </div>
+                            <button id="historyClearAllBtn" onclick="SaveManager.clearAllHistoryStorage()" class="hidden text-[10px] font-black text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/50 py-1.5 px-3 rounded-lg transition">
+                                Clear All Storage
+                            </button>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="historyEmptyState" class="py-12 text-center space-y-3">
+                            <div class="w-14 h-14 bg-slate-50 dark:bg-slate-800/60 rounded-full flex items-center justify-center mx-auto border border-slate-100 dark:border-slate-700/80">
+                                <svg class="w-6 h-6 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-xs text-slate-900 dark:text-white">Your Plan Archive is Empty</h4>
+                                <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1 max-w-xs mx-auto">Generate a crop-rotated meal plan on the left side, then use this panel to snapshot your layout for quick reference.</p>
+                            </div>
+                        </div>
+
+                        <!-- Table list -->
+                        <div id="historyTableContainer" class="hidden overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 dark:bg-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3 px-4">Plan Name</th>
+                                        <th class="py-3 px-4">Workspace Blueprint</th>
+                                        <th class="py-3 px-4 text-center">Avg. Daily Cost</th>
+                                        <th class="py-3 px-4 text-center">Saved On / Timestamp</th>
+                                        <th class="py-3 px-4 text-right">Quick Utility Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody" class="dark:divide-slate-800/40 text-xs">
+                                    <!-- Filled dynamically from LocalStorage index -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -972,6 +1126,9 @@
 
         // Switch panel tabs with element check safety
         function switchTab(tabId) {
+            // Save active tab state in localStorage so it persists on reload
+            localStorage.setItem('ancestral-active-tab', tabId);
+
             const oldTab = document.getElementById(`tab-${activeTab}`);
             const oldContent = document.getElementById(`content-${activeTab}`);
 
@@ -1788,6 +1945,16 @@
             closeManualAddModal();
             updateGeneratedUI();
             switchTab('calendar');
+            
+            // Auto-cache adjusted manual plans as well
+            try {
+                const autoSnapshot = SaveManager.serializeCurrentState("Cached Workspace Plan", "Automatic restore save state");
+                if (autoSnapshot) {
+                    localStorage.setItem('ancestral-active-plan', JSON.stringify(autoSnapshot));
+                }
+            } catch (e) {
+                console.error("Auto serialization error", e);
+            }
         }
 
         // Algorithmic Meal Plan Creator
@@ -1940,6 +2107,16 @@
 
             generatedPlan = newPlan;
             currentPlanWeek = 1;
+
+            // Auto-cache active plan state to persist on fresh page refresh loads
+            try {
+                const autoSnapshot = SaveManager.serializeCurrentState("Cached Workspace Plan", "Automatic restore save state");
+                if (autoSnapshot) {
+                    localStorage.setItem('ancestral-active-plan', JSON.stringify(autoSnapshot));
+                }
+            } catch (e) {
+                console.error("Auto serialization error", e);
+            }
 
             // Handle week navigation visibility
             const weekSelector = document.getElementById('monthWeekSelector');
@@ -2251,6 +2428,25 @@
             document.getElementById('prepInstructionPhase1').innerText = prepPhase1;
             document.getElementById('prepInstructionPhase2').innerText = prepPhase2;
             document.getElementById('prepInstructionPhase3').innerText = prepPhase3;
+
+            // Update Save Section card conditionally in Save History tab & show quick save in the sidebar
+            const saveCurrentCard = document.getElementById('historySaveCurrentCard');
+            const quickSaveBtn = document.getElementById('sidebarQuickSaveBtn');
+            if (saveCurrentCard) {
+                if (generatedPlan) {
+                    saveCurrentCard.classList.remove('hidden');
+                    if (quickSaveBtn) quickSaveBtn.classList.remove('hidden');
+                    // Pre-populate suggested title based on parameters if empty
+                    const titleInput = document.getElementById('historyPlanNameInput');
+                    if (titleInput && (!titleInput.value || titleInput.value.trim() === "" || titleInput.value.startsWith("Ancestral"))) {
+                        const dateStr = new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+                        titleInput.value = `Ancestral ${currentDiet} ${planDuration === 'week' ? '7-Day' : '30-Day'} Plan (${dateStr})`;
+                    }
+                } else {
+                    saveCurrentCard.classList.add('hidden');
+                    if (quickSaveBtn) quickSaveBtn.classList.add('hidden');
+                }
+            }
         }
 
         function addManualToPlanner(slot, itemName) {
@@ -2314,6 +2510,26 @@
             updateBudgetDisplay();
             ThemeManager.init();
             setupCursorSpotlight();
+            SaveManager.init();
+
+            // Auto-restore active generated state from browser storage if present
+            try {
+                const autoSaved = localStorage.getItem('ancestral-active-plan');
+                if (autoSaved) {
+                    const snap = JSON.parse(autoSaved);
+                    // Silently load state parameters without switching context automatically
+                    const orgActiveTab = localStorage.getItem('ancestral-active-tab') || 'calendar';
+                    SaveManager.restoreStateSilently(snap);
+                    switchTab(orgActiveTab);
+                } else {
+                    const orgActiveTab = localStorage.getItem('ancestral-active-tab');
+                    if (orgActiveTab) {
+                        switchTab(orgActiveTab);
+                    }
+                }
+            } catch (e) {
+                console.error("Auto restore failed on startup", e);
+            }
         });
 
         // Theme management module
@@ -2363,6 +2579,488 @@
                 } else {
                     html.classList.remove('dark');
                 }
+            }
+        };
+
+        // Complete Local-first Save & Recovery Manager
+        const SaveManager = {
+            init() {
+                this.updateHistoryUI();
+            },
+
+            // Helper to generate quick semi-unique ID
+            generateUUID() {
+                return 'plan-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now().toString(36);
+            },
+
+            // Read list catalog
+            getHistoryIndices() {
+                try {
+                    const data = localStorage.getItem('ancestral-plans-index');
+                    return data ? JSON.parse(data) : [];
+                } catch (e) {
+                    console.error("Failed to parse plan indices", e);
+                    return [];
+                }
+            },
+
+            // Save list catalog
+            saveHistoryIndices(indices) {
+                localStorage.setItem('ancestral-plans-index', JSON.stringify(indices));
+                this.updateHistoryUI();
+            },
+
+            // Compile current parameters and target structures safely
+            serializeCurrentState(name, description) {
+                if (!generatedPlan) return null;
+
+                // Strip complex circular objects from food items and hold names only
+                const minimizedPlan = {};
+                Object.keys(generatedPlan).forEach(dayKey => {
+                    const dayData = generatedPlan[dayKey];
+                    const serializedDay = {};
+                    
+                    const slots = ['breakfast', 'lunch', 'dinner'];
+                    slots.forEach(slot => {
+                        const slotData = dayData[slot];
+                        if (slotData) {
+                            serializedDay[slot] = {
+                                title: slotData.title,
+                                baseItemName: slotData.baseItem ? slotData.baseItem.name : null,
+                                subItemName: slotData.subItem ? slotData.subItem.name : null,
+                                vegItemName: slotData.vegItem ? slotData.vegItem.name : null,
+                                calories: slotData.calories,
+                                protein: slotData.protein,
+                                carbs: slotData.carbs,
+                                fats: slotData.fats,
+                                cost: slotData.cost,
+                                origin: slotData.origin
+                            };
+                        }
+                    });
+
+                    if (dayData.snacks && dayData.snacks.length > 0) {
+                        serializedDay.snacks = dayData.snacks.map(snack => ({
+                            title: snack.title,
+                            baseItemName: snack.baseItem ? snack.baseItem.name : null,
+                            calories: snack.calories,
+                            protein: snack.protein,
+                            carbs: snack.carbs,
+                            fats: snack.fats,
+                            cost: snack.cost
+                        }));
+                    } else {
+                        serializedDay.snacks = [];
+                    }
+
+                    minimizedPlan[dayKey] = serializedDay;
+                });
+
+                const sliderVal = parseInt(document.getElementById('weeklyBudget').value);
+                const mealFreqVal = document.getElementById('mealFrequency').value;
+                const snackFreqVal = document.getElementById('snackFrequency').value;
+                const prepStrategyVal = document.getElementById('prepStrategy').value;
+
+                return {
+                    id: this.generateUUID(),
+                    timestamp: new Date().toISOString(),
+                    name: name || "Saved Ancestral Plan",
+                    description: description || "",
+                    settings: {
+                        currentDiet,
+                        planDuration,
+                        budgetInterval,
+                        mealFrequency: mealFreqVal,
+                        snackFrequency: snackFreqVal,
+                        weeklyBudget: sliderVal,
+                        prepStrategy: prepStrategyVal,
+                        theme: ThemeManager.currentTheme
+                    },
+                    generatedPlan: minimizedPlan
+                };
+            },
+
+            // Load and restore globals + UI states (without alerts / tab switches for auto-initialization)
+            restoreStateSilently(snapshot) {
+                if (!snapshot || !snapshot.generatedPlan) return false;
+
+                if (snapshot.settings) {
+                    currentDiet = snapshot.settings.currentDiet || 'All';
+                    planDuration = snapshot.settings.planDuration || 'week';
+                    budgetInterval = snapshot.settings.budgetInterval || 'weekly';
+
+                    setDiet(currentDiet);
+                    toggleBudgetInterval(budgetInterval);
+                    toggleHorizon(planDuration);
+
+                    if (document.getElementById('mealFrequency') && snapshot.settings.mealFrequency) {
+                        document.getElementById('mealFrequency').value = snapshot.settings.mealFrequency;
+                    }
+                    if (document.getElementById('snackFrequency') && snapshot.settings.snackFrequency) {
+                        document.getElementById('snackFrequency').value = snapshot.settings.snackFrequency;
+                    }
+                    if (document.getElementById('prepStrategy') && snapshot.settings.prepStrategy) {
+                        document.getElementById('prepStrategy').value = snapshot.settings.prepStrategy;
+                    }
+                    if (document.getElementById('weeklyBudget') && typeof snapshot.settings.weeklyBudget !== 'undefined') {
+                        document.getElementById('weeklyBudget').value = snapshot.settings.weeklyBudget;
+                        updateBudgetDisplay();
+                    }
+                }
+
+                const restoredPlan = {};
+                Object.keys(snapshot.generatedPlan).forEach(dayKey => {
+                    const dayData = snapshot.generatedPlan[dayKey];
+                    const restoredDay = {};
+
+                    const slots = ['breakfast', 'lunch', 'dinner'];
+                    slots.forEach(slot => {
+                        const slotData = dayData[slot];
+                        if (slotData) {
+                            restoredDay[slot] = {
+                                title: slotData.title,
+                                baseItem: rawDatabase.find(i => i.name === slotData.baseItemName) || null,
+                                subItem: rawDatabase.find(i => i.name === slotData.subItemName) || null,
+                                vegItem: rawDatabase.find(i => i.name === slotData.vegItemName) || null,
+                                calories: slotData.calories,
+                                protein: slotData.protein,
+                                carbs: slotData.carbs,
+                                fats: slotData.fats,
+                                cost: slotData.cost,
+                                origin: slotData.origin
+                            };
+                        }
+                    });
+
+                    if (dayData.snacks) {
+                        restoredDay.snacks = dayData.snacks.map(snack => ({
+                            title: snack.title,
+                            baseItem: rawDatabase.find(i => i.name === snack.baseItemName) || null,
+                            calories: snack.calories,
+                            protein: snack.protein,
+                            carbs: snack.carbs,
+                            fats: snack.fats,
+                            cost: snack.cost
+                        }));
+                    } else {
+                        restoredDay.snacks = [];
+                    }
+
+                    restoredPlan[dayKey] = restoredDay;
+                });
+
+                generatedPlan = restoredPlan;
+                currentPlanWeek = 1;
+
+                const weekSelector = document.getElementById('monthWeekSelector');
+                if (weekSelector) {
+                    if (planDuration === 'month') {
+                        weekSelector.classList.remove('hidden');
+                        const horizonControl = document.getElementById('groceryHorizonControl');
+                        if (horizonControl) horizonControl.classList.remove('hidden');
+                        switchPlanWeek(1);
+                    } else {
+                        weekSelector.classList.add('hidden');
+                        const horizonControl = document.getElementById('groceryHorizonControl');
+                        if (horizonControl) horizonControl.classList.add('hidden');
+                    }
+                }
+
+                updateGeneratedUI();
+                return true;
+            },
+
+            // Load and restore globals + UI states
+            restoreState(snapshot) {
+                if (!snapshot || !snapshot.generatedPlan) {
+                    alert("Invalid plan structure coordinates!");
+                    return false;
+                }
+
+                // Call silent load for actual variable/layout settings restoration
+                this.restoreStateSilently(snapshot);
+
+                // Auto cache the newly loaded plan as the active plan
+                localStorage.setItem('ancestral-active-plan', JSON.stringify(snapshot));
+
+                // Go to interactive calendar view with a pretty GSAP slider effect
+                switchTab('calendar');
+                
+                // Show floating notification
+                this.showToastConfirmation(`Successfully loaded "${snapshot.name}"!`);
+                return true;
+            },
+
+            // Push a snapshot inside localBrowser storage
+            saveCurrentPlanToBrowser() {
+                const nameInp = document.getElementById('historyPlanNameInput');
+                const descInp = document.getElementById('historyPlanDescInput');
+                
+                const name = nameInp ? nameInp.value.trim() : "";
+                const description = descInp ? descInp.value.trim() : "";
+
+                if (!name) {
+                    alert("Please provide a plan name to register this active run.");
+                    return;
+                }
+
+                const snapshot = this.serializeCurrentState(name, description);
+                if (!snapshot) {
+                    alert("No generated meal plan found to save! Configure settings & click 'Generate Optimized Plan' first.");
+                    return;
+                }
+
+                const indices = this.getHistoryIndices();
+                
+                // Add index record holding fast lightweight descriptors for roster table
+                indices.unshift({
+                    id: snapshot.id,
+                    name: snapshot.name,
+                    timestamp: snapshot.timestamp,
+                    description: snapshot.description,
+                    diet: snapshot.settings.currentDiet,
+                    duration: snapshot.settings.planDuration,
+                    budget: snapshot.settings.weeklyBudget,
+                    budgetInterval: snapshot.settings.budgetInterval
+                });
+
+                // Write actual blob data and refresh cache indices
+                localStorage.setItem(`ancestral-plan-${snapshot.id}`, JSON.stringify(snapshot));
+                this.saveHistoryIndices(indices);
+
+                // Clear inputs & toast succeed state
+                if (descInp) descInp.value = "";
+                this.showToastConfirmation("Plan saved in browser storage!");
+                
+                // Refresh list table
+                this.updateHistoryUI();
+            },
+
+            // Load from browser storage
+            loadPlanFromBrowser(id) {
+                try {
+                    const raw = localStorage.getItem(`ancestral-plan-${id}`);
+                    if (!raw) {
+                        alert("The selected history file has expired or was removed.");
+                        return;
+                    }
+                    const payload = JSON.parse(raw);
+                    this.restoreState(payload);
+                } catch (e) {
+                    console.error("Recovery failed", e);
+                    alert("Parsing error on plan decryption.");
+                }
+            },
+
+            // Delete historic run
+            deletePlanFromBrowser(id) {
+                localStorage.removeItem(`ancestral-plan-${id}`);
+                const indices = this.getHistoryIndices().filter(i => i.id !== id);
+                this.saveHistoryIndices(indices);
+                this.showToastConfirmation("Plan deleted from storage.");
+                this.updateHistoryUI();
+            },
+
+            // Wipe out full records safely
+            clearAllHistoryStorage() {
+                if (confirm("Are you absolutely sure you want to purge all saved plans from your local browser database? This process cannot be undone.")) {
+                    const indices = this.getHistoryIndices();
+                    indices.forEach(i => {
+                        localStorage.removeItem(`ancestral-plan-${i.id}`);
+                    });
+                    localStorage.removeItem('ancestral-plans-index');
+                    this.updateHistoryUI();
+                    this.showToastConfirmation("Local archive completely purged.");
+                }
+            },
+
+            // Direct standalone file loader downloads (JSON format)
+            downloadCurrentPlanAsJSON() {
+                const nameInp = document.getElementById('historyPlanNameInput');
+                const descInp = document.getElementById('historyPlanDescInput');
+
+                const name = nameInp ? nameInp.value.trim() : "Ancestral Nutrition Plan";
+                const description = descInp ? descInp.value.trim() : "Local offline backup";
+
+                const snapshot = this.serializeCurrentState(name, description);
+                if (!snapshot) {
+                    alert("Generate a crop rotation schedule first before downloading offline backup documents.");
+                    return;
+                }
+
+                this.triggerFileJSONDownload(snapshot);
+            },
+
+            // Download saved list element directly as file
+            downloadPlanByID(id) {
+                try {
+                    const raw = localStorage.getItem(`ancestral-plan-${id}`);
+                    if (!raw) return;
+                    const json = JSON.parse(raw);
+                    this.triggerFileJSONDownload(json);
+                } catch (e) {
+                    console.error(e);
+                }
+            },
+
+            triggerFileJSONDownload(payload) {
+                const cleanName = payload.name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                const filename = `ancestral_plan_${cleanName}.json`;
+                const blobStr = JSON.stringify(payload, null, 2);
+
+                const blob = new Blob([blobStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = filename;
+                
+                document.body.appendChild(link);
+                link.click();
+                
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                this.showToastConfirmation("Offline JSON backup downloaded successfully!");
+            },
+
+            // Handle file uploads (FileReader handler)
+            handlePlanJSONUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const payload = JSON.parse(e.target.result);
+                        if (!payload.id || !payload.generatedPlan) {
+                            alert("Verify file profile! Provided JSON document matches invalid non-planner layout metrics.");
+                            return;
+                        }
+
+                        // Add item inside local indices roster automatically for client convenience
+                        const indices = this.getHistoryIndices();
+                        const exists = indices.some(idx => idx.id === payload.id);
+                        
+                        if (!exists) {
+                            indices.unshift({
+                                id: payload.id,
+                                name: payload.name + " (Uploaded Copy)",
+                                timestamp: payload.timestamp || new Date().toISOString(),
+                                description: payload.description || "Uploaded backup file",
+                                diet: payload.settings ? payload.settings.currentDiet : "All",
+                                duration: payload.settings ? payload.settings.planDuration : "week",
+                                budget: payload.settings ? payload.settings.weeklyBudget : 3500,
+                                budgetInterval: payload.settings ? payload.settings.budgetInterval : "weekly"
+                            });
+                            localStorage.setItem(`ancestral-plan-${payload.id}`, JSON.stringify(payload));
+                            this.saveHistoryIndices(indices);
+                        }
+
+                        this.restoreState(payload);
+                        
+                        // Reset form fields
+                        event.target.value = '';
+                    } catch (err) {
+                        alert("File upload error: The selected file is not a valid JSON document.");
+                    }
+                };
+                reader.readAsText(file);
+            },
+
+            // Refresh indices inside history rendering table
+            updateHistoryUI() {
+                const indices = this.getHistoryIndices();
+                const totalCountEl = document.getElementById('historyStoragePlansCount');
+                if (totalCountEl) {
+                    totalCountEl.innerText = `${indices.length} Plan${indices.length === 1 ? '' : 's'}`;
+                }
+
+                const emptyState = document.getElementById('historyEmptyState');
+                const tableContainer = document.getElementById('historyTableContainer');
+                const tableBody = document.getElementById('historyTableBody');
+                const clearAllBtn = document.getElementById('historyClearAllBtn');
+
+                if (indices.length === 0) {
+                    if (emptyState) emptyState.classList.remove('hidden');
+                    if (tableContainer) tableContainer.classList.add('hidden');
+                    if (clearAllBtn) clearAllBtn.classList.add('hidden');
+                } else {
+                    if (emptyState) emptyState.classList.add('hidden');
+                    if (tableContainer) tableContainer.classList.remove('hidden');
+                    if (clearAllBtn) clearAllBtn.classList.remove('hidden');
+
+                    if (tableBody) {
+                        tableBody.innerHTML = '';
+                        indices.forEach(idx => {
+                            const tr = document.createElement('tr');
+                            tr.className = "hover:bg-slate-50 dark:hover:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800/60 transition group font-semibold text-slate-700 dark:text-slate-350";
+                            
+                            const formatTime = new Date(idx.timestamp).toLocaleString('en-IN', {
+                                dateStyle: 'short',
+                                timeStyle: 'short'
+                            });
+
+                            tr.innerHTML = `
+                                <td class="py-3 px-4 font-extrabold text-slate-900 dark:text-white">
+                                    <span>${idx.name}</span>
+                                    <p class="text-[10px] text-slate-400 dark:text-slate-500 font-normal mt-0.5">${idx.description || 'No description notes.'}</p>
+                                </td>
+                                <td class="py-3 px-4 text-left">
+                                    <span class="bg-slate-100 dark:bg-slate-800 text-[10px] px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 mr-1 tabular-nums">${idx.duration === 'week' ? '7 Days' : '30 Days'}</span>
+                                    <span class="bg-emerald-50 dark:bg-emerald-950/20 text-[10px] text-emerald-800 dark:text-emerald-350 px-2.5 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-900/40">${idx.diet === 'Veg' ? 'Pure Veg' : (idx.diet === 'Egg' ? 'Egg-itarian' : 'All Diet')}</span>
+                                </td>
+                                <td class="py-3 px-4 text-center text-emerald-700 dark:text-emerald-450 font-bold tabular-nums">
+                                    ₹${idx.budget ? parseInt(idx.budget).toLocaleString() : '3,500'} / ${idx.budgetInterval === 'monthly' ? 'month' : 'week'}
+                                </td>
+                                <td class="py-3 px-4 text-center text-slate-400 dark:text-slate-500 text-[11px] tabular-nums">
+                                    ${formatTime}
+                                </td>
+                                <td class="py-3 px-4 text-right" onclick="event.stopPropagation();">
+                                    <div class="flex gap-1.5 justify-end">
+                                        <button onclick="SaveManager.loadPlanFromBrowser('${idx.id}')" class="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-black rounded-lg border border-emerald-100 dark:border-emerald-800/40 shadow-sm transition flex items-center gap-1">
+                                            Load
+                                        </button>
+                                        <button onclick="SaveManager.downloadPlanByID('${idx.id}')" class="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-[11px] font-black rounded-lg border border-blue-100 dark:border-blue-900/40 shadow-sm transition flex items-center gap-1" title="Download backup document">
+                                            Backup
+                                        </button>
+                                        <button onclick="SaveManager.deletePlanFromBrowser('${idx.id}')" class="px-2 py-1 bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/50 text-red-650 dark:text-red-405 text-[11px] font-black rounded-lg border border-red-100 dark:border-red-900/20 shadow-sm transition flex items-center" title="Delete run">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            `;
+                            tableBody.appendChild(tr);
+                        });
+                    }
+                }
+            },
+
+            // High polish micro alert notification toast
+            showToastConfirmation(message) {
+                const toast = document.createElement('div');
+                toast.className = "fixed bottom-5 right-5 bg-slate-900 dark:bg-emerald-950 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl z-50 border border-slate-800 dark:border-emerald-800/80 flex items-center gap-2 max-w-sm pointer-events-none";
+                toast.innerHTML = `
+                    <div class="bg-emerald-500 rounded-full p-1 text-white flex-shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <span>${message}</span>
+                `;
+                document.body.appendChild(toast);
+
+                gsap.fromTo(toast, 
+                    { opacity: 0, y: 30, scale: 0.8 }, 
+                    { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.5)" }
+                );
+
+                gsap.to(toast, {
+                    opacity: 0,
+                    y: -20,
+                    delay: 2.8,
+                    duration: 0.25,
+                    onComplete: () => {
+                        document.body.removeChild(toast);
+                    }
+                });
             }
         };
 
