@@ -237,7 +237,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Main
                                 Meals / Day</label>
-                            <select id="mealFrequency"
+                            <select id="mealFrequency" onchange="updateCalorieDisplay()"
                                 class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300">
                                 <option value="3" selected class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">3 Main Meals</option>
                                 <option value="2" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">2 Meals (Late Bf / Dinner)</option>
@@ -247,7 +247,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Snack
                                 Windows</label>
-                            <select id="snackFrequency"
+                            <select id="snackFrequency" onchange="updateCalorieDisplay()"
                                 class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors duration-300">
                                 <option value="1" selected class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">1 Strategic Snack</option>
                                 <option value="2" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">2 Mid-day Snacks</option>
@@ -274,6 +274,40 @@
                             <span id="sliderMaxLabel">₹10,000 (Premium)</span>
                         </div>
                     </div>
+
+                    <!-- Daily Calorie Target Slider -->
+                    <div class="mb-5 border-t border-slate-100 dark:border-slate-800/80 pt-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <label id="sliderCalorieLabel"
+                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Daily Calorie Target</label>
+                            <span id="calorieDisplay"
+                                class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-800/65 transition-colors duration-300 font-black">2,000 kcal</span>
+                        </div>
+                        <input type="range" id="dailyCalorieTarget" min="1200" max="4000" step="50" value="2000"
+                            oninput="updateCalorieDisplay()"
+                            class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600 transition-colors duration-300">
+                        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-400 font-semibold mt-1">
+                            <span>1,200 kcal</span>
+                            <span>4,000 kcal</span>
+                        </div>
+                        <button onclick="openCalorieCalculatorModal()"
+                            class="mt-3 w-full bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-800 dark:bg-slate-800/40 dark:border-slate-750 dark:hover:bg-slate-850 dark:text-slate-200 font-bold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 focus:outline-none">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-450" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            Calorie Suggestion Calculator
+                        </button>
+                        <div id="viabilityWarning" class="mt-3 p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/45 rounded-xl hidden">
+                            <div class="flex gap-2 items-start">
+                                <span class="text-amber-600 dark:text-amber-450 mt-0.5">⚠️</span>
+                                <div class="text-[11px] leading-relaxed text-amber-850 dark:text-amber-300 font-semibold">
+                                    <span class="block font-black text-amber-950 dark:text-amber-400 uppercase tracking-wide mb-0.5">Frequency Conflict</span>
+                                    Your daily target of <span id="viabilityCal">2000</span> kcal is too low for <span id="viabilitySlots">5</span> slots. This causes tiny, impractical meal portions. We recommend decreasing meal or snack frequency.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
 
                     <!-- Prep Time Preference -->
                     <div class="mb-6">
@@ -773,6 +807,13 @@
         </div>
     </div>
 
+    <!-- Professional Disclaimer Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-8 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 leading-relaxed max-w-2xl mx-auto">
+            Disclaimer: The recipes, portion scaling suggestions, and nutritional profiles displayed in this planner are programmatically calculated and AI-generated. This application is a personal pet project created for educational and meal-planning inspiration. Please do not take these automated parameters as clinical medical advice or medical prescriptions. Consult with a qualified physician or certified dietitian before making significant changes to your diet.
+        </p>
+    </footer>
+
     <!-- Detailed Ingredient Specs Modal -->
     <div id="detailModal"
         class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
@@ -968,6 +1009,194 @@
                     class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-md transition duration-150">
                     Confirm Scheduling
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calorie Suggestion Calculator Modal -->
+    <div id="calorieCalculatorModal"
+        class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/85 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 transition-all duration-300">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full shadow-2xl p-6 border border-slate-100 dark:border-slate-800 max-h-[90vh] overflow-y-auto custom-scrollbar transform scale-95 opacity-0 transition-all duration-300">
+            
+            <!-- Header -->
+            <div class="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-450">Ancestral Metabolic Blueprint</span>
+                    <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1">Calorie Suggestion Calculator</h3>
+                </div>
+                <button onclick="closeCalorieCalculatorModal()"
+                    class="text-slate-400 hover:text-slate-650 dark:hover:text-slate-200 p-1 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Content Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-5">
+                
+                <!-- Inputs Section -->
+                <div class="md:col-span-6 space-y-4">
+                    <!-- Gender -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Biological Gender</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="calc-gender-male" onclick="setCalcGender('male')"
+                                class="py-2 px-3 text-xs font-bold rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-355 dark:border-emerald-500 transition duration-200">Male</button>
+                            <button id="calc-gender-female" onclick="setCalcGender('female')"
+                                class="py-2 px-3 text-xs font-bold rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700 transition duration-200">Female</button>
+                        </div>
+                    </div>
+
+                    <!-- Age & Weight Grid -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Age (years)</label>
+                            <input type="number" id="calc-age" min="10" max="100" value="25" oninput="recalculateCalories()"
+                                class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Weight</label>
+                                <div class="flex text-[9px] font-bold border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
+                                    <button id="weight-unit-kg" onclick="setWeightUnit('kg')" class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white">kg</button>
+                                    <button id="weight-unit-lbs" onclick="setWeightUnit('lbs')" class="px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400">lbs</button>
+                                </div>
+                            </div>
+                            <input type="number" id="calc-weight" min="20" max="300" value="70" oninput="recalculateCalories()"
+                                class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Height Section -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Height</label>
+                            <div class="flex text-[9px] font-bold border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
+                                <button id="height-unit-cm" onclick="setHeightUnit('cm')" class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white">cm</button>
+                                <button id="height-unit-ft" onclick="setHeightUnit('ft')" class="px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400">ft + in</button>
+                            </div>
+                        </div>
+                        
+                        <!-- cm Input -->
+                        <div id="height-cm-container">
+                            <input type="number" id="calc-height-cm" min="80" max="250" value="170" oninput="recalculateCalories()"
+                                class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        
+                        <!-- ft+in Inputs -->
+                        <div id="height-ft-container" class="hidden grid grid-cols-2 gap-2">
+                            <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1">
+                                <input type="number" id="calc-height-ft" min="3" max="8" value="5" oninput="recalculateCalories()"
+                                    class="w-full text-xs font-semibold bg-transparent text-slate-850 dark:text-slate-100 focus:outline-none text-right">
+                                <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">ft</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1">
+                                <input type="number" id="calc-height-in" min="0" max="11" value="7" oninput="recalculateCalories()"
+                                    class="w-full text-xs font-semibold bg-transparent text-slate-850 dark:text-slate-100 focus:outline-none text-right">
+                                <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">in</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Activity Factor</label>
+                        <select id="calc-activity" onchange="recalculateCalories()"
+                            class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="1.2" selected>Sedentary (Desk job, minimal/no exercise)</option>
+                            <option value="1.375">Lightly Active (Light exercise/sports 1-3 days/wk)</option>
+                            <option value="1.55">Moderately Active (Moderate exercise/sports 3-5 days/wk)</option>
+                            <option value="1.725">Very Active (Hard exercise/sports 6-7 days/wk)</option>
+                            <option value="1.9">Extra Active (Very heavy job or athlete training 2x/day)</option>
+                        </select>
+                    </div>
+
+                    <!-- Fitness Goal -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Calorie Target Goal</label>
+                        <select id="calc-goal" onchange="recalculateCalories()"
+                            class="w-full text-xs font-semibold border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="maintenance">Maintenance (Balanced Energy State)</option>
+                            <option value="loss" selected>Weight Loss (Slight deficit, ~0.5 kg/week)</option>
+                            <option value="hard-loss">Hard Weight Loss (Elevated deficit, ~1.0 kg/week)</option>
+                            <option value="gain">Muscle Gain (Clean surplus, ~0.25 kg/week)</option>
+                            <option value="hard-gain">Aggressive Gain (Bulk surplus, ~0.5 kg/week)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Analysis/Chart Section -->
+                <div class="md:col-span-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-450" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+                            </svg>
+                            Metabolic Energy Breakdown
+                        </h4>
+                        
+                        <!-- Visual vertical bar chart -->
+                        <div class="flex items-end justify-center gap-6 h-32 border-b border-slate-200 dark:border-slate-750 pb-2 mb-3">
+                            <div class="flex flex-col items-center w-12">
+                                <div id="bar-calc-bmr" class="bg-blue-400 dark:bg-blue-600 w-8 rounded-t transition-all duration-300" style="height: 50%"></div>
+                                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 mt-1 uppercase">BMR</span>
+                            </div>
+                            <div class="flex flex-col items-center w-12">
+                                <div id="bar-calc-tdee" class="bg-teal-400 dark:bg-teal-600 w-8 rounded-t transition-all duration-300" style="height: 70%"></div>
+                                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 mt-1 uppercase">TDEE</span>
+                            </div>
+                            <div class="flex flex-col items-center w-12">
+                                <div id="bar-calc-target" class="bg-emerald-500 dark:bg-emerald-500 w-8 rounded-t transition-all duration-300" style="height: 60%"></div>
+                                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 mt-1 uppercase">Target</span>
+                            </div>
+                        </div>
+
+                        <!-- Readout grid -->
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs mb-3">
+                            <div class="bg-slate-100 dark:bg-slate-800 p-1.5 rounded">
+                                <span class="text-[8px] uppercase text-slate-400 block">BMR</span>
+                                <strong id="readout-bmr" class="text-slate-700 dark:text-slate-200 font-extrabold text-[11px] tabular-nums">0 kcal</strong>
+                            </div>
+                            <div class="bg-slate-100 dark:bg-slate-800 p-1.5 rounded">
+                                <span class="text-[8px] uppercase text-slate-400 block">TDEE</span>
+                                <strong id="readout-tdee" class="text-slate-700 dark:text-slate-200 font-extrabold text-[11px] tabular-nums">0 kcal</strong>
+                            </div>
+                            <div class="bg-emerald-50 dark:bg-emerald-950/20 p-1.5 rounded border border-emerald-100 dark:border-emerald-900/50">
+                                <span class="text-[8px] uppercase text-emerald-600 block">Budget</span>
+                                <strong id="readout-target" class="text-emerald-700 dark:text-emerald-300 font-black text-[11px] tabular-nums">0 kcal</strong>
+                            </div>
+                        </div>
+
+                        <!-- Explanatory Text -->
+                        <div class="bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-lg p-3">
+                            <h5 class="text-[10px] font-black uppercase text-slate-400 mb-1">Nutritionist Analysis & Reasoning</h5>
+                            <p id="calc-explanation" class="text-[11px] text-slate-650 dark:text-slate-350 leading-relaxed">
+                                Fill in details on the left to review your metabolic profile calculation.
+                            </p>
+                        </div>
+
+                        <!-- Safety Notice -->
+                        <div id="calc-safety-warning" class="hidden mt-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-lg p-3 flex gap-2">
+                            <div class="text-amber-600 mt-0.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div class="text-[10px] text-amber-700 dark:text-amber-350 leading-relaxed font-semibold">
+                                <strong class="uppercase text-amber-950 dark:text-amber-400 block mb-0.5">Clinical Safety Notice</strong>
+                                Target intake is below recommended thresholds (1200 kcal for women, 1500 kcal for men). A calorie target this low can impact metabolic and skeletal health. Consider moderate targets or increased activity levels.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button onclick="applyCalorieTarget()"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-1.5 focus:outline-none">
+                        Apply Target Budget & Sync Planner
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1241,12 +1470,514 @@
         }
 
         // Live Budget slider listener
+        // Live Budget slider listener
         function updateBudgetDisplay() {
             const val = document.getElementById('weeklyBudget').value;
             const display = document.getElementById('budgetDisplay');
             if (display) {
                 display.innerText = `₹${parseInt(val).toLocaleString()} / ${budgetInterval}`;
             }
+        }
+
+        // Global variables for calorie calculator state
+        let calcGender = 'male';
+        let weightUnit = 'kg';
+        let heightUnit = 'cm';
+        let activeFitnessGoal = 'loss';
+
+        function updateCalorieDisplay() {
+            const val = document.getElementById('dailyCalorieTarget').value;
+            const display = document.getElementById('calorieDisplay');
+            if (display) {
+                display.innerText = `${parseInt(val).toLocaleString()} kcal`;
+            }
+            
+            const mealFreq = parseInt(document.getElementById('mealFrequency').value) || 0;
+            const snackFreq = parseInt(document.getElementById('snackFrequency').value) || 0;
+            const totalSlots = mealFreq + snackFreq;
+            
+            const warningEl = document.getElementById('viabilityWarning');
+            if (warningEl) {
+                const limitFloor = 300; // 300 kcal avg floor per slot
+                const currentCalVal = parseInt(val);
+                const avgKcalPerSlot = Math.round(currentCalVal / (totalSlots || 1));
+                
+                if (avgKcalPerSlot < limitFloor && totalSlots > 1) {
+                    warningEl.classList.remove('hidden');
+                    document.getElementById('viabilityCal').innerText = currentCalVal;
+                    document.getElementById('viabilitySlots').innerText = totalSlots;
+                } else {
+                    warningEl.classList.add('hidden');
+                }
+            }
+
+            if (generatedPlan) {
+                recalculatePlanPortions(parseInt(val));
+            }
+        }
+
+        // Portion formatting helper
+        function formatPortion(item, grams) {
+            if (!item) return '';
+            if (item.name === "Whole Eggs") {
+                let count = Math.round(grams / 50);
+                if (count < 1) count = 1;
+                return `${count} Egg${count > 1 ? 's' : ''}`;
+            }
+            if (item.name === "Egg Whites") {
+                let count = Math.round(grams / 33);
+                if (count < 1) count = 1;
+                return `${count} Egg White${count > 1 ? 's' : ''}`;
+            }
+            if (item.name.includes("Bread")) {
+                let count = Math.round(grams / 30);
+                if (count < 1) count = 1;
+                return `${count} Slice${count > 1 ? 's' : ''}`;
+            }
+            return `${grams}g ${item.name}`;
+        }
+
+        // Calorie calculator modal triggers
+        function openCalorieCalculatorModal() {
+            const modal = document.getElementById('calorieCalculatorModal');
+            modal.classList.remove('hidden');
+            
+            // GSAP entry animation
+            const contentBox = modal.querySelector('.max-w-2xl');
+            gsap.fromTo(contentBox, 
+                { scale: 0.9, opacity: 0 }, 
+                { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }
+            );
+
+            // Restore from localStorage if exists
+            try {
+                const savedParams = localStorage.getItem('ancestral-calorie-params');
+                if (savedParams) {
+                    const params = JSON.parse(savedParams);
+                    setCalcGender(params.gender || 'male');
+                    setWeightUnit(params.weightUnit || 'kg');
+                    setHeightUnit(params.heightUnit || 'cm');
+                    
+                    document.getElementById('calc-age').value = params.age || 25;
+                    document.getElementById('calc-weight').value = params.weight || 70;
+                    document.getElementById('calc-height-cm').value = params.heightCm || 170;
+                    document.getElementById('calc-height-ft').value = params.heightFt || 5;
+                    document.getElementById('calc-height-in').value = params.heightIn || 7;
+                    document.getElementById('calc-activity').value = params.activity || '1.55';
+                    document.getElementById('calc-goal').value = params.goal || 'loss';
+                    
+                    activeFitnessGoal = params.goal || 'loss';
+                }
+            } catch (e) {
+                console.error("Failed to restore calculator params", e);
+            }
+            
+            recalculateCalories();
+        }
+
+        function closeCalorieCalculatorModal() {
+            const modal = document.getElementById('calorieCalculatorModal');
+            const contentBox = modal.querySelector('.max-w-2xl');
+            gsap.to(contentBox, {
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.25,
+                ease: "power2.in",
+                onComplete: () => {
+                    modal.classList.add('hidden');
+                }
+            });
+        }
+
+        function setCalcGender(gender) {
+            calcGender = gender;
+            const maleBtn = document.getElementById('calc-gender-male');
+            const femaleBtn = document.getElementById('calc-gender-female');
+            
+            if (gender === 'male') {
+                maleBtn.className = "py-2 px-3 text-xs font-bold rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-355 dark:border-emerald-500 transition duration-250";
+                femaleBtn.className = "py-2 px-3 text-xs font-bold rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700 transition duration-250";
+            } else {
+                maleBtn.className = "py-2 px-3 text-xs font-bold rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700 transition duration-250";
+                femaleBtn.className = "py-2 px-3 text-xs font-bold rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-355 dark:border-emerald-500 transition duration-250";
+            }
+            recalculateCalories();
+        }
+
+        function setWeightUnit(unit) {
+            weightUnit = unit;
+            const kgBtn = document.getElementById('weight-unit-kg');
+            const lbsBtn = document.getElementById('weight-unit-lbs');
+            const weightVal = parseFloat(document.getElementById('calc-weight').value) || 0;
+            
+            if (unit === 'kg') {
+                kgBtn.className = "px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white";
+                lbsBtn.className = "px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400";
+                if (weightVal > 0) {
+                    document.getElementById('calc-weight').value = Math.round(weightVal * 0.45359237);
+                }
+            } else {
+                kgBtn.className = "px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400";
+                lbsBtn.className = "px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white";
+                if (weightVal > 0) {
+                    document.getElementById('calc-weight').value = Math.round(weightVal / 0.45359237);
+                }
+            }
+            recalculateCalories();
+        }
+
+        function setHeightUnit(unit) {
+            heightUnit = unit;
+            const cmBtn = document.getElementById('height-unit-cm');
+            const ftBtn = document.getElementById('height-unit-ft');
+            const cmContainer = document.getElementById('height-cm-container');
+            const ftContainer = document.getElementById('height-ft-container');
+            
+            if (unit === 'cm') {
+                cmBtn.className = "px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white";
+                ftBtn.className = "px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400";
+                cmContainer.classList.remove('hidden');
+                ftContainer.classList.add('hidden');
+            } else {
+                cmBtn.className = "px-1.5 py-0.5 bg-slate-50 dark:bg-slate-850 text-slate-650 dark:text-slate-400";
+                ftBtn.className = "px-1.5 py-0.5 bg-slate-200 dark:bg-slate-750 text-slate-800 dark:text-white";
+                cmContainer.classList.add('hidden');
+                ftContainer.classList.remove('hidden');
+                
+                const cmVal = parseFloat(document.getElementById('calc-height-cm').value) || 170;
+                const totalInches = cmVal / 2.54;
+                const feet = Math.floor(totalInches / 12);
+                const inches = Math.round(totalInches % 12);
+                document.getElementById('calc-height-ft').value = feet;
+                document.getElementById('calc-height-in').value = inches;
+            }
+            recalculateCalories();
+        }
+
+        function recalculateCalories() {
+            const age = parseFloat(document.getElementById('calc-age').value) || 25;
+            let weight = parseFloat(document.getElementById('calc-weight').value) || 70;
+            let heightCm = 170;
+            
+            if (weightUnit === 'lbs') {
+                weight *= 0.45359237;
+            }
+            
+            if (heightUnit === 'cm') {
+                heightCm = parseFloat(document.getElementById('calc-height-cm').value) || 170;
+            } else {
+                const ft = parseFloat(document.getElementById('calc-height-ft').value) || 5;
+                const inches = parseFloat(document.getElementById('calc-height-in').value) || 7;
+                heightCm = (ft * 12 + inches) * 2.54;
+            }
+            
+            const activity = parseFloat(document.getElementById('calc-activity').value) || 1.55;
+            const goal = document.getElementById('calc-goal').value || 'loss';
+            
+            let BMR = 0;
+            if (calcGender === 'male') {
+                BMR = 10 * weight + 6.25 * heightCm - 5 * age + 5;
+            } else {
+                BMR = 10 * weight + 6.25 * heightCm - 5 * age - 161;
+            }
+            
+            const TDEE = BMR * activity;
+            
+            let targetCalories = TDEE;
+            let explanationGoalText = "";
+            let diffKcal = 0;
+            
+            if (goal === 'loss') {
+                targetCalories = TDEE - 500;
+                diffKcal = -500;
+                explanationGoalText = "Weight Loss (applying a safe daily deficit of 500 kcal to lose ~0.5 kg per week)";
+            } else if (goal === 'hard-loss') {
+                targetCalories = TDEE - 900;
+                diffKcal = -900;
+                explanationGoalText = "Hard Weight Loss (applying an intensive deficit of 900 kcal to lose ~1.0 kg per week)";
+            } else if (goal === 'gain') {
+                targetCalories = TDEE + 250;
+                diffKcal = 250;
+                explanationGoalText = "Clean Muscle Gain (applying a controlled surplus of 250 kcal to support muscle hypertrophy)";
+            } else if (goal === 'hard-gain') {
+                targetCalories = TDEE + 500;
+                diffKcal = 500;
+                explanationGoalText = "Aggressive Muscle Gain/Bulk (applying a surplus of 500 kcal to support heavy strength training)";
+            } else {
+                targetCalories = TDEE;
+                explanationGoalText = "Weight Maintenance (matching expenditure exactly to support homeostatic energy levels)";
+            }
+            
+            const safetyFloor = (calcGender === 'male') ? 1500 : 1200;
+            const warningEl = document.getElementById('calc-safety-warning');
+            if (targetCalories < safetyFloor) {
+                warningEl.classList.remove('hidden');
+                targetCalories = Math.max(safetyFloor, targetCalories);
+            } else {
+                warningEl.classList.add('hidden');
+            }
+            
+            targetCalories = Math.round(targetCalories);
+            
+            document.getElementById('readout-bmr').innerText = `${Math.round(BMR).toLocaleString()} kcal`;
+            document.getElementById('readout-tdee').innerText = `${Math.round(TDEE).toLocaleString()} kcal`;
+            document.getElementById('readout-target').innerText = `${targetCalories.toLocaleString()} kcal`;
+            
+            const maxVal = Math.max(BMR, TDEE, targetCalories, 1);
+            document.getElementById('bar-calc-bmr').style.height = `${(BMR / maxVal) * 100}%`;
+            document.getElementById('bar-calc-tdee').style.height = `${(TDEE / maxVal) * 100}%`;
+            document.getElementById('bar-calc-target').style.height = `${(targetCalories / maxVal) * 100}%`;
+            
+            let diffSign = diffKcal >= 0 ? '+' : '';
+            let diffDesc = diffKcal !== 0 ? ` with a modifier of <strong>${diffSign}${diffKcal} kcal</strong>` : '';
+            
+            const activityTitles = {
+                '1.2': 'Sedentary',
+                '1.375': 'Lightly Active',
+                '1.55': 'Moderately Active',
+                '1.725': 'Very Active',
+                '1.9': 'Extra Active'
+            };
+            
+            document.getElementById('calc-explanation').innerHTML = `
+                Suggested calorie budget is <strong>${targetCalories.toLocaleString()} kcal</strong> because your Basal Metabolic Rate (BMR) is estimated at <strong>${Math.round(BMR).toLocaleString()} kcal</strong>. 
+                Based on your <strong>${activityTitles[activity]}</strong> activity factor, your Total Daily Energy Expenditure (TDEE) is <strong>${Math.round(TDEE).toLocaleString()} kcal/day</strong>. 
+                Your target goal is <strong>${explanationGoalText}</strong>${diffDesc}.
+            `;
+        }
+
+        function applyCalorieTarget() {
+            const targetStr = document.getElementById('readout-target').innerText;
+            const targetVal = parseInt(targetStr.replace(/[^0-9]/g, '')) || 2000;
+            
+            const slider = document.getElementById('dailyCalorieTarget');
+            if (slider) {
+                slider.value = targetVal;
+                updateCalorieDisplay();
+            }
+            
+            const params = {
+                gender: calcGender,
+                weightUnit: weightUnit,
+                heightUnit: heightUnit,
+                age: document.getElementById('calc-age').value,
+                weight: document.getElementById('calc-weight').value,
+                heightCm: document.getElementById('calc-height-cm').value,
+                heightFt: document.getElementById('calc-height-ft').value,
+                heightIn: document.getElementById('calc-height-in').value,
+                activity: document.getElementById('calc-activity').value,
+                goal: document.getElementById('calc-goal').value
+            };
+            localStorage.setItem('ancestral-calorie-params', JSON.stringify(params));
+            activeFitnessGoal = params.goal || 'loss';
+            
+            closeCalorieCalculatorModal();
+            SaveManager.showToastConfirmation(`Applied target of ${targetVal} kcal to planner!`);
+        }
+
+        // Portion Sizing Engine
+        function calculateMealPortions(slot, baseItem, subItem, vegItem, targetCalories, currentGoal) {
+            let portions = { base: 100, sub: 0, veg: 0 };
+            if (!baseItem) return portions;
+
+            if (slot === 'breakfast') {
+                let kcalToDistribute = Math.max(100, targetCalories - 40); 
+                let grainKcal = kcalToDistribute * 0.90;
+                let vegKcal = kcalToDistribute * 0.10;
+                
+                portions.base = Math.round((grainKcal / baseItem.calories) * 100);
+                portions.base = Math.max(40, Math.min(250, portions.base));
+                
+                if (vegItem) {
+                    portions.veg = Math.round((vegKcal / vegItem.calories) * 100);
+                    portions.veg = Math.max(50, Math.min(300, portions.veg));
+                }
+                portions.sub = 0;
+                
+            } else if (slot === 'lunch') {
+                let kcalToDistribute = Math.max(150, targetCalories - 40);
+                let grainKcal = kcalToDistribute * 0.55;
+                let legumeKcal = kcalToDistribute * 0.35;
+                let vegKcal = kcalToDistribute * 0.10;
+                
+                portions.base = Math.round((grainKcal / baseItem.calories) * 100);
+                portions.base = Math.max(40, Math.min(200, portions.base));
+                
+                if (subItem) {
+                    portions.sub = Math.round((legumeKcal / subItem.calories) * 100);
+                    portions.sub = Math.max(30, Math.min(150, portions.sub));
+                }
+                if (vegItem) {
+                    portions.veg = Math.round((vegKcal / vegItem.calories) * 100);
+                    portions.veg = Math.max(50, Math.min(300, portions.veg));
+                }
+                
+            } else if (slot === 'dinner') {
+                let kcalToDistribute = Math.max(150, targetCalories - 40);
+                let proteinPct = 0.55;
+                let grainPct = 0.35;
+                
+                if (currentGoal && (currentGoal.includes('gain') || currentGoal.includes('muscle'))) {
+                    proteinPct = 0.65;
+                    grainPct = 0.25;
+                }
+                
+                let proteinKcal = kcalToDistribute * proteinPct;
+                let grainKcal = kcalToDistribute * grainPct;
+                let vegKcal = kcalToDistribute * 0.10;
+                
+                portions.base = Math.round((proteinKcal / baseItem.calories) * 100);
+                portions.base = Math.max(80, Math.min(250, portions.base));
+                
+                if (subItem) {
+                    portions.sub = Math.round((grainKcal / subItem.calories) * 100);
+                    portions.sub = Math.max(30, Math.min(150, portions.sub));
+                }
+                if (vegItem) {
+                    portions.veg = Math.round((vegKcal / vegItem.calories) * 100);
+                    portions.veg = Math.max(50, Math.min(300, portions.veg));
+                }
+                
+            } else if (slot === 'snack') {
+                portions.base = Math.round((targetCalories / baseItem.calories) * 100);
+                portions.base = Math.max(20, Math.min(200, portions.base));
+                portions.sub = 0;
+                portions.veg = 0;
+            }
+            
+            return portions;
+        }
+
+        // Nutritional Scoring algorithm to maximize variety & micro density
+        function computeItemScore(item, goal) {
+            let protein = item.protein || 0;
+            let points = item.points || 0;
+            let calories = item.calories || 1;
+            
+            let iron = item.iron || 0;
+            let calcium = item.calcium || 0;
+            let vitC = item.vitC || 0;
+            let zinc = item.zinc || 0;
+            let vitB12 = item.vitB12 || 0;
+            
+            let wProt = 5;
+            let wPoints = 5;
+            
+            if (goal === 'gain' || goal === 'hard-gain') {
+                wProt = 12;
+            } else if (goal === 'loss' || goal === 'hard-loss') {
+                wPoints = 10;
+                wProt = 6;
+            }
+            
+            let microScore = (iron * 2.0) + (zinc * 2.0) + (calcium * 0.02) + (vitC * 0.1) + (vitB12 * 2.0);
+            return (protein * wProt + points * wPoints + microScore) / calories;
+        }
+
+        function grabOptimizedItem(pool, usedOrigins, goal) {
+            let candidatePool = pool.filter(item => !usedOrigins.has(item.origin));
+            if (candidatePool.length === 0) {
+                candidatePool = [...pool];
+            }
+            
+            let scoredCandidates = candidatePool.map(item => ({
+                item: item,
+                score: computeItemScore(item, goal)
+            }));
+            
+            scoredCandidates.sort((a, b) => b.score - a.score);
+            
+            let selectRange = Math.min(3, scoredCandidates.length);
+            if (selectRange <= 1) {
+                let selected = scoredCandidates[0].item;
+                usedOrigins.add(selected.origin);
+                return selected;
+            }
+            
+            let idx = Math.floor(Math.random() * selectRange);
+            let selected = scoredCandidates[idx].item;
+            usedOrigins.add(selected.origin);
+            return selected;
+        }
+
+        // Dynamic Portions Real-time Recalculator
+        function recalculatePlanPortions(dailyTarget) {
+            if (!generatedPlan) return;
+            
+            const mealFreq = parseInt(document.getElementById('mealFrequency').value);
+            const snackFreq = parseInt(document.getElementById('snackFrequency').value);
+            
+            let weights = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
+            if (mealFreq >= 3) { weights.breakfast = 0.25; }
+            if (mealFreq >= 2) { weights.lunch = 0.35; }
+            if (mealFreq >= 1) { weights.dinner = 0.35; }
+            if (snackFreq > 0) { weights.snack = 0.10 * snackFreq; }
+            
+            let totalW = weights.breakfast + weights.lunch + weights.dinner + weights.snack;
+            if (totalW === 0) totalW = 1;
+            
+            let nw_breakfast = weights.breakfast / totalW;
+            let nw_lunch = weights.lunch / totalW;
+            let nw_dinner = weights.dinner / totalW;
+            let nw_snack = (weights.snack / (snackFreq || 1)) / totalW;
+            
+            Object.keys(generatedPlan).forEach(dayKey => {
+                const dayData = generatedPlan[dayKey];
+                
+                if (dayData.breakfast && dayData.breakfast.baseItem) {
+                    let slotCal = dailyTarget * nw_breakfast;
+                    let portions = calculateMealPortions('breakfast', dayData.breakfast.baseItem, null, dayData.breakfast.vegItem, slotCal, activeFitnessGoal);
+                    dayData.breakfast.portions = portions;
+                    
+                    dayData.breakfast.calories = (dayData.breakfast.baseItem.calories * portions.base / 100) + (dayData.breakfast.vegItem.calories * portions.veg / 100) + 40;
+                    dayData.breakfast.protein = (dayData.breakfast.baseItem.protein * portions.base / 100) + (dayData.breakfast.vegItem.protein * portions.veg / 100);
+                    dayData.breakfast.carbs = (dayData.breakfast.baseItem.carbs * portions.base / 100) + (dayData.breakfast.vegItem.carbs * portions.veg / 100);
+                    dayData.breakfast.fats = (dayData.breakfast.baseItem.fats * portions.base / 100) + (dayData.breakfast.vegItem.fats * portions.veg / 100) + 4.5;
+                    dayData.breakfast.cost = Math.round((dayData.breakfast.baseItem.cost * portions.base / 1000) + (dayData.breakfast.vegItem.cost * portions.veg / 1000));
+                }
+                
+                if (dayData.lunch && dayData.lunch.baseItem) {
+                    let slotCal = dailyTarget * nw_lunch;
+                    let portions = calculateMealPortions('lunch', dayData.lunch.baseItem, dayData.lunch.subItem, dayData.lunch.vegItem, slotCal, activeFitnessGoal);
+                    dayData.lunch.portions = portions;
+                    
+                    dayData.lunch.calories = (dayData.lunch.baseItem.calories * portions.base / 100) + (dayData.lunch.subItem.calories * portions.sub / 100) + (dayData.lunch.vegItem.calories * portions.veg / 100) + 40;
+                    dayData.lunch.protein = (dayData.lunch.baseItem.protein * portions.base / 100) + (dayData.lunch.subItem.protein * portions.sub / 100) + (dayData.lunch.vegItem.protein * portions.veg / 100);
+                    dayData.lunch.carbs = (dayData.lunch.baseItem.carbs * portions.base / 100) + (dayData.lunch.subItem.carbs * portions.sub / 100) + (dayData.lunch.vegItem.carbs * portions.veg / 100);
+                    dayData.lunch.fats = (dayData.lunch.baseItem.fats * portions.base / 100) + (dayData.lunch.subItem.fats * portions.sub / 100) + (dayData.lunch.vegItem.fats * portions.veg / 100) + 4.5;
+                    dayData.lunch.cost = Math.round((dayData.lunch.baseItem.cost * portions.base / 1000) + (dayData.lunch.subItem.cost * portions.sub / 1000) + (dayData.lunch.vegItem.cost * portions.veg / 1000));
+                }
+                
+                if (dayData.dinner && dayData.dinner.baseItem) {
+                    let slotCal = dailyTarget * nw_dinner;
+                    let portions = calculateMealPortions('dinner', dayData.dinner.baseItem, dayData.dinner.subItem, dayData.dinner.vegItem, slotCal, activeFitnessGoal);
+                    dayData.dinner.portions = portions;
+                    
+                    dayData.dinner.calories = (dayData.dinner.baseItem.calories * portions.base / 100) + (dayData.dinner.subItem.calories * portions.sub / 100) + (dayData.dinner.vegItem.calories * portions.veg / 100) + 40;
+                    dayData.dinner.protein = (dayData.dinner.baseItem.protein * portions.base / 100) + (dayData.dinner.subItem.protein * portions.sub / 100) + (dayData.dinner.vegItem.protein * portions.veg / 100);
+                    dayData.dinner.carbs = (dayData.dinner.baseItem.carbs * portions.base / 100) + (dayData.dinner.subItem.carbs * portions.sub / 100) + (dayData.dinner.vegItem.carbs * portions.veg / 100);
+                    dayData.dinner.fats = (dayData.dinner.baseItem.fats * portions.base / 100) + (dayData.dinner.subItem.fats * portions.sub / 100) + (dayData.dinner.vegItem.fats * portions.veg / 100) + 4.5;
+                    dayData.dinner.cost = Math.round((dayData.dinner.baseItem.cost * portions.base / 1000) + (dayData.dinner.subItem.cost * portions.sub / 1000) + (dayData.dinner.vegItem.cost * portions.veg / 1000));
+                }
+                
+                if (dayData.snacks && dayData.snacks.length > 0) {
+                    dayData.snacks.forEach(snack => {
+                        if (snack.baseItem) {
+                            let slotCal = dailyTarget * nw_snack;
+                            let portions = calculateMealPortions('snack', snack.baseItem, null, null, slotCal, activeFitnessGoal);
+                            snack.portions = portions;
+                            
+                            snack.calories = (snack.baseItem.calories * portions.base / 100);
+                            snack.protein = (snack.baseItem.protein * portions.base / 100);
+                            snack.carbs = (snack.baseItem.carbs * portions.base / 100);
+                            snack.fats = (snack.baseItem.fats * portions.base / 100);
+                            snack.cost = Math.round(snack.baseItem.cost * portions.base / 1000);
+                        }
+                    });
+                }
+            });
+            
+            updateGeneratedUI(true);
         }
 
         // Render Lookup Database Sheet Tab with full DOM lifecycle safety
@@ -1727,7 +2458,59 @@
             return { title, ingredients, steps, prepTime, cookTime, safety, compatibility, batchTip };
         }
 
-        function openRecipeDetails(mealName, baseName, subName, vegName) {
+        function isIngredientMatch(ing, itemName, role) {
+            if (!itemName) return false;
+            const cleanName = itemName.replace(/\s*\(.*?\)/g, "").replace(/\s*\/\s*.*/g, "").replace(/Standard|Lean|Minced|Boneless|Unsweetened/gi, "").trim().toLowerCase();
+            const ingLower = ing.toLowerCase();
+            
+            if (ingLower.includes(cleanName)) return true;
+            
+            if (role === 'veg' && (ingLower.includes("vegetable") || ingLower.includes("veg,") || ingLower.includes("veg "))) {
+                return true;
+            }
+            
+            const keywords = cleanName.split(/\s+/).filter(w => w.length > 2 && !["and", "with", "for", "raw"].includes(w));
+            for (let word of keywords) {
+                if (word === "egg" && ingLower.includes("egg white")) {
+                    if (cleanName.includes("white")) return true;
+                    return false;
+                }
+                if (ingLower.includes(word)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function scaleIngredientString(ing, targetGrams, itemName) {
+            if (!targetGrams || !itemName) return ing;
+            if (itemName === "Whole Eggs") {
+                let count = Math.round(targetGrams / 50);
+                if (count < 1) count = 1;
+                return ing.replace(/^\d+/, count).replace(/egg(s)?/i, count > 1 ? 'eggs' : 'egg');
+            }
+            if (itemName === "Egg Whites") {
+                let count = Math.round(targetGrams / 33);
+                if (count < 1) count = 1;
+                return ing.replace(/^\d+/, count).replace(/egg white(s)?/i, count > 1 ? 'egg whites' : 'egg white');
+            }
+            if (itemName.includes("Bread")) {
+                let count = Math.round(targetGrams / 30);
+                if (count < 1) count = 1;
+                return ing.replace(/^\d+/, count).replace(/slice(s)?/i, count > 1 ? 'slices' : 'slice');
+            }
+            if (/\d+g/i.test(ing)) {
+                return ing.replace(/\d+g/i, `${targetGrams}g`);
+            }
+            if (/^\d+/.test(ing) && !ing.toLowerCase().includes("tbsp") && !ing.toLowerCase().includes("tsp")) {
+                let count = Math.round(targetGrams / 50);
+                if (count < 1) count = 1;
+                return ing.replace(/^\d+/, count);
+            }
+            return ing;
+        }
+
+        function openRecipeDetails(mealName, baseName, subName, vegName, dayNum, snackIdx) {
             const base = rawDatabase.find(i => i.name === baseName);
             const sub = rawDatabase.find(i => i.name === subName);
             const veg = rawDatabase.find(i => i.name === vegName);
@@ -1740,11 +2523,35 @@
             document.getElementById('recipeSafetyText').innerText = `${recipe.safety} ${recipe.compatibility}`;
             document.getElementById('recipeBatchTip').innerText = recipe.batchTip || "Cook a large batch on Sunday and refrigerate for the week.";
 
+            let portions = null;
+            if (generatedPlan && dayNum && generatedPlan[dayNum]) {
+                const dayData = generatedPlan[dayNum];
+                if (mealName.toLowerCase() === 'snack') {
+                    if (dayData.snacks && dayData.snacks[snackIdx]) {
+                        portions = dayData.snacks[snackIdx].portions;
+                    }
+                } else {
+                    if (dayData[mealName.toLowerCase()]) {
+                        portions = dayData[mealName.toLowerCase()].portions;
+                    }
+                }
+            }
+
             const ingList = document.getElementById('recipeIngredients');
             ingList.innerHTML = '';
             recipe.ingredients.forEach(ing => {
+                let scaledIng = ing;
+                if (portions) {
+                    if (base && isIngredientMatch(ing, base.name, 'base')) {
+                        scaledIng = scaleIngredientString(ing, portions.base, base.name);
+                    } else if (sub && isIngredientMatch(ing, sub.name, 'sub')) {
+                        scaledIng = scaleIngredientString(ing, portions.sub, sub.name);
+                    } else if (veg && isIngredientMatch(ing, veg.name, 'veg')) {
+                        scaledIng = scaleIngredientString(ing, portions.veg, veg.name);
+                    }
+                }
                 const li = document.createElement('li');
-                li.innerText = ing;
+                li.innerText = scaledIng;
                 ingList.appendChild(li);
             });
 
@@ -1887,21 +2694,44 @@
                 baseItem = item;
             }
 
+            const dailyCalorieBudget = parseInt(document.getElementById('dailyCalorieTarget').value);
+            const mealFreq = parseInt(document.getElementById('mealFrequency').value);
+            const snackFreq = parseInt(document.getElementById('snackFrequency').value);
+
+            let weights = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
+            if (mealFreq >= 3) { weights.breakfast = 0.25; }
+            if (mealFreq >= 2) { weights.lunch = 0.35; }
+            if (mealFreq >= 1) { weights.dinner = 0.35; }
+            if (snackFreq > 0) { weights.snack = 0.10 * snackFreq; }
+            
+            let totalW = weights.breakfast + weights.lunch + weights.dinner + weights.snack;
+            if (totalW === 0) totalW = 1;
+            
+            let nw_breakfast = weights.breakfast / totalW;
+            let nw_lunch = weights.lunch / totalW;
+            let nw_dinner = weights.dinner / totalW;
+            let nw_snack = (weights.snack / (snackFreq || 1)) / totalW;
+
             if (slot === 'breakfast') {
                 const existing = generatedPlan[day].breakfast || {};
                 const b = baseItem || existing.baseItem || rawDatabase.find(i => i.category === 'Grains & Millets');
                 const v = vegItem || existing.vegItem || rawDatabase.find(i => i.category === 'Vegetables');
                 const recipe = generateGourmetDish('breakfast', b, null, v);
+                
+                let slotCal = dailyCalorieBudget * nw_breakfast;
+                let portions = calculateMealPortions('breakfast', b, null, v, slotCal, activeFitnessGoal);
+                
                 generatedPlan[day].breakfast = {
                     title: recipe.title,
                     baseItem: b,
                     subItem: null,
                     vegItem: v,
-                    calories: b.calories + 40,
-                    protein: b.protein + v.protein,
-                    carbs: b.carbs + v.carbs,
-                    fats: b.fats + v.fats,
-                    cost: Math.round((b.cost + v.cost) / 10),
+                    portions: portions,
+                    calories: (b.calories * portions.base / 100) + (v.calories * portions.veg / 100) + 40,
+                    protein: (b.protein * portions.base / 100) + (v.protein * portions.veg / 100),
+                    carbs: (b.carbs * portions.base / 100) + (v.carbs * portions.veg / 100),
+                    fats: (b.fats * portions.base / 100) + (v.fats * portions.veg / 100) + 4.5,
+                    cost: Math.round((b.cost * portions.base / 1000) + (v.cost * portions.veg / 1000)),
                     origin: b.origin
                 };
             } else if (slot === 'lunch') {
@@ -1910,16 +2740,21 @@
                 const l = subItem || existing.subItem || rawDatabase.find(i => i.category === 'Legumes & Pulses');
                 const v = vegItem || existing.vegItem || rawDatabase.find(i => i.category === 'Vegetables');
                 const recipe = generateGourmetDish('lunch', b, l, v);
+                
+                let slotCal = dailyCalorieBudget * nw_lunch;
+                let portions = calculateMealPortions('lunch', b, l, v, slotCal, activeFitnessGoal);
+                
                 generatedPlan[day].lunch = {
                     title: recipe.title,
                     baseItem: b,
                     subItem: l,
                     vegItem: v,
-                    calories: b.calories + l.calories + 40,
-                    protein: b.protein + l.protein + v.protein,
-                    carbs: b.carbs + l.carbs + v.carbs,
-                    fats: b.fats + l.fats + v.fats,
-                    cost: Math.round((b.cost + l.cost + v.cost) / 10),
+                    portions: portions,
+                    calories: (b.calories * portions.base / 100) + (l.calories * portions.sub / 100) + (v.calories * portions.veg / 100) + 40,
+                    protein: (b.protein * portions.base / 100) + (l.protein * portions.sub / 100) + (v.protein * portions.veg / 100),
+                    carbs: (b.carbs * portions.base / 100) + (l.carbs * portions.sub / 100) + (v.carbs * portions.veg / 100),
+                    fats: (b.fats * portions.base / 100) + (l.fats * portions.sub / 100) + (v.fats * portions.veg / 100) + 4.5,
+                    cost: Math.round((b.cost * portions.base / 1000) + (l.cost * portions.sub / 1000) + (v.cost * portions.veg / 1000)),
                     origin: `${b.origin} + ${l.origin}`
                 };
             } else if (slot === 'dinner') {
@@ -1928,16 +2763,21 @@
                 const b = baseItem || existing.subItem || rawDatabase.find(i => i.category === 'Grains & Millets');
                 const v = vegItem || existing.vegItem || rawDatabase.find(i => i.category === 'Vegetables');
                 const recipe = generateGourmetDish('dinner', p, b, v);
+                
+                let slotCal = dailyCalorieBudget * nw_dinner;
+                let portions = calculateMealPortions('dinner', p, b, v, slotCal, activeFitnessGoal);
+                
                 generatedPlan[day].dinner = {
                     title: recipe.title,
                     baseItem: p,
                     subItem: b,
                     vegItem: v,
-                    calories: p.calories + b.calories + v.calories,
-                    protein: p.protein + b.protein + v.protein,
-                    carbs: p.carbs + b.carbs + v.carbs,
-                    fats: p.fats + b.fats + v.fats,
-                    cost: Math.round((p.cost + b.cost + v.cost) / 5),
+                    portions: portions,
+                    calories: (p.calories * portions.base / 100) + (b.calories * portions.sub / 100) + (v.calories * portions.veg / 100) + 40,
+                    protein: (p.protein * portions.base / 100) + (b.protein * portions.sub / 100) + (v.protein * portions.veg / 100),
+                    carbs: (p.carbs * portions.base / 100) + (b.carbs * portions.sub / 100) + (v.carbs * portions.veg / 100),
+                    fats: (p.fats * portions.base / 100) + (b.fats * portions.sub / 100) + (v.fats * portions.veg / 100) + 4.5,
+                    cost: Math.round((p.cost * portions.base / 1000) + (b.cost * portions.sub / 1000) + (v.cost * portions.veg / 1000)),
                     origin: p.origin
                 };
             }
@@ -1978,8 +2818,8 @@
 
         function executeOptimizationAlg() {
             const sliderVal = parseInt(document.getElementById('weeklyBudget').value);
-            // Convert to a weekly equivalent for calculation if the slider is currently on monthly
             const weeklyEquivalentBudget = budgetInterval === 'weekly' ? sliderVal : Math.round(sliderVal / 4.34);
+            const dailyCalorieBudget = parseInt(document.getElementById('dailyCalorieTarget').value);
 
             const mealFreq = parseInt(document.getElementById('mealFrequency').value);
             const snackFreq = parseInt(document.getElementById('snackFrequency').value);
@@ -1992,7 +2832,7 @@
                 allowedPool = allowedPool.filter(i => i.category !== 'Animal Protein' || i.name.includes("Egg"));
             }
 
-            // Prune premium items if budget is tight
+            // Prune premium items if financial budget is tight
             if (weeklyEquivalentBudget < 2500) {
                 allowedPool = allowedPool.filter(i => i.cost <= 150);
             }
@@ -2006,80 +2846,98 @@
             const totalDaysNeeded = planDuration === 'week' ? 7 : 30;
             let newPlan = {};
 
+            // Distribute daily target calories to active slots
+            let weights = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
+            if (mealFreq >= 3) { weights.breakfast = 0.25; }
+            if (mealFreq >= 2) { weights.lunch = 0.35; }
+            if (mealFreq >= 1) { weights.dinner = 0.35; }
+            if (snackFreq > 0) { weights.snack = 0.10 * snackFreq; }
+            
+            // Normalize weights
+            let totalW = weights.breakfast + weights.lunch + weights.dinner + weights.snack;
+            if (totalW === 0) totalW = 1;
+            
+            let nw_breakfast = weights.breakfast / totalW;
+            let nw_lunch = weights.lunch / totalW;
+            let nw_dinner = weights.dinner / totalW;
+            let nw_snack = (weights.snack / (snackFreq || 1)) / totalW;
+
             for (let d = 1; d <= totalDaysNeeded; d++) {
                 let dailySelections = {};
                 let usedOrigins = new Set();
 
-                function grabUniqueItem(pool) {
-                    let shuffled = [...pool].sort(() => 0.5 - Math.random());
-                    for (let item of shuffled) {
-                        if (!usedOrigins.has(item.origin)) {
-                            usedOrigins.add(item.origin);
-                            return item;
-                        }
-                    }
-                    return pool[Math.floor(Math.random() * pool.length)];
-                }
-
                 // Breakfast
                 if (mealFreq >= 3) {
-                    const bfGrain = grabUniqueItem(grainPool);
-                    const bfVeg = grabUniqueItem(vegPool);
+                    const bfGrain = grabOptimizedItem(grainPool, usedOrigins, activeFitnessGoal);
+                    const bfVeg = grabOptimizedItem(vegPool, usedOrigins, activeFitnessGoal);
                     const mealRecipe = generateGourmetDish('breakfast', bfGrain, null, bfVeg);
+                    
+                    let slotCal = dailyCalorieBudget * nw_breakfast;
+                    let portions = calculateMealPortions('breakfast', bfGrain, null, bfVeg, slotCal, activeFitnessGoal);
+                    
                     dailySelections.breakfast = {
                         title: mealRecipe.title,
                         baseItem: bfGrain,
                         subItem: null,
                         vegItem: bfVeg,
-                        calories: bfGrain.calories + 40,
-                        protein: bfGrain.protein + bfVeg.protein,
-                        carbs: bfGrain.carbs + bfVeg.carbs,
-                        fats: bfGrain.fats + bfVeg.fats,
-                        cost: Math.round((bfGrain.cost + bfVeg.cost) / 10),
+                        portions: portions,
+                        calories: (bfGrain.calories * portions.base / 100) + (bfVeg.calories * portions.veg / 100) + 40,
+                        protein: (bfGrain.protein * portions.base / 100) + (bfVeg.protein * portions.veg / 100),
+                        carbs: (bfGrain.carbs * portions.base / 100) + (bfVeg.carbs * portions.veg / 100),
+                        fats: (bfGrain.fats * portions.base / 100) + (bfVeg.fats * portions.veg / 100) + 4.5,
+                        cost: Math.round((bfGrain.cost * portions.base / 1000) + (bfVeg.cost * portions.veg / 1000)),
                         origin: bfGrain.origin
                     };
                 }
 
                 // Lunch
                 if (mealFreq >= 2) {
-                    const lhGrain = grabUniqueItem(grainPool);
-                    const lhLegume = grabUniqueItem(legumePool);
-                    const lhVeg = grabUniqueItem(vegPool);
+                    const lhGrain = grabOptimizedItem(grainPool, usedOrigins, activeFitnessGoal);
+                    const lhLegume = grabOptimizedItem(legumePool, usedOrigins, activeFitnessGoal);
+                    const lhVeg = grabOptimizedItem(vegPool, usedOrigins, activeFitnessGoal);
                     const mealRecipe = generateGourmetDish('lunch', lhGrain, lhLegume, lhVeg);
+
+                    let slotCal = dailyCalorieBudget * nw_lunch;
+                    let portions = calculateMealPortions('lunch', lhGrain, lhLegume, lhVeg, slotCal, activeFitnessGoal);
 
                     dailySelections.lunch = {
                         title: mealRecipe.title,
                         baseItem: lhGrain,
                         subItem: lhLegume,
                         vegItem: lhVeg,
-                        calories: lhGrain.calories + lhLegume.calories + 40,
-                        protein: lhGrain.protein + lhLegume.protein + lhVeg.protein,
-                        carbs: lhGrain.carbs + lhLegume.carbs + lhVeg.carbs,
-                        fats: lhGrain.fats + lhLegume.fats + lhVeg.fats,
-                        cost: Math.round((lhGrain.cost + lhLegume.cost + lhVeg.cost) / 10),
+                        portions: portions,
+                        calories: (lhGrain.calories * portions.base / 100) + (lhLegume.calories * portions.sub / 100) + (lhVeg.calories * portions.veg / 100) + 40,
+                        protein: (lhGrain.protein * portions.base / 100) + (lhLegume.protein * portions.sub / 100) + (lhVeg.protein * portions.veg / 100),
+                        carbs: (lhGrain.carbs * portions.base / 100) + (lhLegume.carbs * portions.sub / 100) + (lhVeg.carbs * portions.veg / 100),
+                        fats: (lhGrain.fats * portions.base / 100) + (lhLegume.fats * portions.sub / 100) + (lhVeg.fats * portions.veg / 100) + 4.5,
+                        cost: Math.round((lhGrain.cost * portions.base / 1000) + (lhLegume.cost * portions.sub / 1000) + (lhVeg.cost * portions.veg / 1000)),
                         origin: `${lhGrain.origin} + ${lhLegume.origin}`
                     };
                 }
 
                 // Dinner
                 if (mealFreq >= 1) {
-                    let dnProtein = grabUniqueItem(proteinPool);
-                    let dnVeg = grabUniqueItem(vegPool);
+                    let dnProtein = grabOptimizedItem(proteinPool, usedOrigins, activeFitnessGoal);
+                    let dnVeg = grabOptimizedItem(vegPool, usedOrigins, activeFitnessGoal);
                     let dnGrain = grainPool.find(g => !usedOrigins.has(g.origin)) || grainPool[0];
                     usedOrigins.add(dnGrain.origin);
 
                     const mealRecipe = generateGourmetDish('dinner', dnProtein, dnGrain, dnVeg);
+
+                    let slotCal = dailyCalorieBudget * nw_dinner;
+                    let portions = calculateMealPortions('dinner', dnProtein, dnGrain, dnVeg, slotCal, activeFitnessGoal);
 
                     dailySelections.dinner = {
                         title: mealRecipe.title,
                         baseItem: dnProtein,
                         subItem: dnGrain,
                         vegItem: dnVeg,
-                        calories: dnProtein.calories + dnGrain.calories + dnVeg.calories,
-                        protein: dnProtein.protein + dnGrain.protein + dnVeg.protein,
-                        carbs: dnProtein.carbs + dnGrain.carbs + dnVeg.carbs,
-                        fats: dnProtein.fats + dnGrain.fats + dnVeg.fats,
-                        cost: Math.round((dnProtein.cost + dnGrain.cost + dnVeg.cost) / 5),
+                        portions: portions,
+                        calories: (dnProtein.calories * portions.base / 100) + (dnGrain.calories * portions.sub / 100) + (dnVeg.calories * portions.veg / 100) + 40,
+                        protein: (dnProtein.protein * portions.base / 100) + (dnGrain.protein * portions.sub / 100) + (dnVeg.protein * portions.veg / 100),
+                        carbs: (dnProtein.carbs * portions.base / 100) + (dnGrain.carbs * portions.sub / 100) + (dnVeg.carbs * portions.veg / 100),
+                        fats: (dnProtein.fats * portions.base / 100) + (dnGrain.fats * portions.sub / 100) + (dnVeg.fats * portions.veg / 100) + 4.5,
+                        cost: Math.round((dnProtein.cost * portions.base / 1000) + (dnGrain.cost * portions.sub / 1000) + (dnVeg.cost * portions.veg / 1000)),
                         origin: dnProtein.origin
                     };
                 }
@@ -2087,18 +2945,23 @@
                 // Snacks
                 dailySelections.snacks = [];
                 for (let s = 0; s < snackFreq; s++) {
-                    const snackPick = grabUniqueItem(snackPool);
+                    const snackPick = grabOptimizedItem(snackPool, usedOrigins, activeFitnessGoal);
                     const mealRecipe = generateGourmetDish('snack', snackPick, null, null);
+                    
+                    let slotCal = dailyCalorieBudget * nw_snack;
+                    let portions = calculateMealPortions('snack', snackPick, null, null, slotCal, activeFitnessGoal);
+                    
                     dailySelections.snacks.push({
                         title: mealRecipe.title,
                         baseItem: snackPick,
                         subItem: null,
                         vegItem: null,
-                        calories: snackPick.calories,
-                        protein: snackPick.protein,
-                        carbs: snackPick.carbs,
-                        fats: snackPick.fats,
-                        cost: Math.round(snackPick.cost / 15)
+                        portions: portions,
+                        calories: (snackPick.calories * portions.base / 100),
+                        protein: (snackPick.protein * portions.base / 100),
+                        carbs: (snackPick.carbs * portions.base / 100),
+                        fats: (snackPick.fats * portions.base / 100),
+                        cost: Math.round(snackPick.cost * portions.base / 1000)
                     });
                 }
 
@@ -2215,11 +3078,14 @@
                                             <span class="text-[11px] font-black tracking-wider uppercase bg-${slot.color}-50 ${slot.darkBg} text-${slot.color}-800 ${slot.darkText} px-1.5 py-0.5 rounded">${slot.label}</span>
                                             <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Family: ${block.origin}</span>
                                         </div>
-                                        <button onclick="openRecipeDetails('${slot.name}', '${bName}', '${sName}', '${vName}')" class="text-xs font-bold text-emerald-600 dark:text-emerald-450 hover:text-emerald-700 dark:hover:text-emerald-400 underline">
+                                        <button onclick="openRecipeDetails('${slot.name}', '${bName}', '${sName}', '${vName}', ${d})" class="text-xs font-bold text-emerald-600 dark:text-emerald-450 hover:text-emerald-700 dark:hover:text-emerald-400 underline">
                                             Recipe & Video
                                         </button>
                                     </div>
                                     <p class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">${block.title}</p>
+                                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-semibold leading-relaxed">
+                                        Portions: ${formatPortion(block.baseItem, block.portions ? block.portions.base : 100)}${block.subItem ? ` + ${formatPortion(block.subItem, block.portions ? block.portions.sub : 100)}` : ''}${block.vegItem ? ` + ${formatPortion(block.vegItem, block.portions ? block.portions.veg : 100)}` : ''}
+                                    </div>
                                     <div class="flex gap-3 mt-1.5 text-[11px] text-slate-500 dark:text-slate-450 font-semibold bg-slate-50 dark:bg-slate-900/60 p-1.5 rounded border border-slate-100 dark:border-slate-800/80">
                                         <span>${Math.round(block.calories)} kcal</span>
                                         <span>P: ${(+block.protein).toFixed(1)}g</span>
@@ -2242,11 +3108,20 @@
                                 <div class="flex-grow">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-[11px] font-black tracking-wider uppercase bg-amber-50 dark:bg-amber-950/25 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded">Snack ${sIdx + 1}</span>
-                                        <button onclick="openRecipeDetails('snack', '${bName}', '', '')" class="text-xs font-bold text-emerald-600 dark:text-emerald-450 hover:text-emerald-700 dark:hover:text-emerald-400 underline">
+                                        <button onclick="openRecipeDetails('snack', '${bName}', '', '', ${d}, ${sIdx})" class="text-xs font-bold text-emerald-600 dark:text-emerald-450 hover:text-emerald-700 dark:hover:text-emerald-400 underline">
                                             Details
                                         </button>
                                     </div>
                                     <p class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">${snack.title}</p>
+                                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-semibold leading-relaxed">
+                                        Portion: ${formatPortion(snack.baseItem, snack.portions ? snack.portions.base : 100)}
+                                    </div>
+                                    <div class="flex gap-3 mt-1.5 text-[11px] text-slate-500 dark:text-slate-450 font-semibold bg-slate-50 dark:bg-slate-900/60 p-1.5 rounded border border-slate-100 dark:border-slate-800/80">
+                                        <span>${Math.round(snack.calories)} kcal</span>
+                                        <span>P: ${(+snack.protein).toFixed(1)}g</span>
+                                        <span>C: ${(+snack.carbs).toFixed(1)}g</span>
+                                        <span>F: ${(+snack.fats).toFixed(1)}g</span>
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -2287,16 +3162,16 @@
             const gStartDay = (planDuration === 'month' && groceryHorizon === 'week') ? ((currentPlanWeek - 1) * 7 + 1) : 1;
             const gEndDay = (planDuration === 'month' && groceryHorizon === 'week') ? Math.min(30, currentPlanWeek * 7) : daysToLoop;
 
-            function accumulateGrocery(item) {
+            function accumulateGrocery(item, grams) {
                 if (!aggregatedGroceries[item.name]) {
                     aggregatedGroceries[item.name] = {
                         category: item.category,
                         origin: item.origin,
                         itemRef: item,
-                        count: 0
+                        totalGrams: 0
                     };
                 }
-                aggregatedGroceries[item.name].count += 1;
+                aggregatedGroceries[item.name].totalGrams += grams;
             }
 
             for (let d = 1; d <= daysToLoop; d++) {
@@ -2323,9 +3198,10 @@
                         totalZinc += baseM.zinc + subM.zinc + vegM.zinc;
                         totalVitB12 += baseM.vitB12 + subM.vitB12 + vegM.vitB12;
 
-                        if (block.baseItem) { totalPlantPoints.add(block.baseItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.baseItem); }
-                        if (block.subItem) { totalPlantPoints.add(block.subItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.subItem); }
-                        if (block.vegItem) { totalPlantPoints.add(block.vegItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.vegItem); }
+                        const port = block.portions || { base: 100, sub: 100, veg: 100 };
+                        if (block.baseItem) { totalPlantPoints.add(block.baseItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.baseItem, port.base); }
+                        if (block.subItem) { totalPlantPoints.add(block.subItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.subItem, port.sub); }
+                        if (block.vegItem) { totalPlantPoints.add(block.vegItem.name); if (isWithinGroceryWindow) accumulateGrocery(block.vegItem, port.veg); }
                     }
                 });
 
@@ -2344,7 +3220,8 @@
                         totalZinc += baseM.zinc;
                         totalVitB12 += baseM.vitB12;
 
-                        if (snack.baseItem) { totalPlantPoints.add(snack.baseItem.name); if (isWithinGroceryWindow) accumulateGrocery(snack.baseItem); }
+                        const port = snack.portions || { base: 100 };
+                        if (snack.baseItem) { totalPlantPoints.add(snack.baseItem.name); if (isWithinGroceryWindow) accumulateGrocery(snack.baseItem, port.base); }
                     });
                 }
             }
@@ -2394,8 +3271,8 @@
                         </div>
                     </div>
                     <div class="text-right">
-                        <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 block">Est. Raw Quantity: ${data.count * 100}g / pieces</span>
-                        <span class="text-[10px] text-emerald-600 dark:text-emerald-450 font-bold">Estimated Cost: ₹${Math.round(data.itemRef.cost * (data.count / 3))}</span>
+                        <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 block font-bold">Est. Raw Quantity: ${data.totalGrams >= 1000 ? `${(data.totalGrams / 1000).toFixed(2)} kg` : `${Math.round(data.totalGrams)}g`}</span>
+                        <span class="text-[10px] text-emerald-650 dark:text-emerald-450 font-bold">Estimated Cost: ₹${Math.round(data.itemRef.cost * (data.totalGrams / 1000))}</span>
                     </div>
                 `;
                 groceryContainer.appendChild(row);
@@ -2508,9 +3385,53 @@
         document.addEventListener("DOMContentLoaded", () => {
             renderDatabase(rawDatabase);
             updateBudgetDisplay();
+            updateCalorieDisplay();
             ThemeManager.init();
             setupCursorSpotlight();
             SaveManager.init();
+
+            // Overlay click dismiss listeners
+            const recipeModal = document.getElementById('recipeModal');
+            if (recipeModal) {
+                recipeModal.addEventListener('click', (e) => {
+                    if (e.target === recipeModal) {
+                        closeRecipeModal();
+                    }
+                });
+            }
+
+            const calorieModal = document.getElementById('calorieCalculatorModal');
+            if (calorieModal) {
+                calorieModal.addEventListener('click', (e) => {
+                    if (e.target === calorieModal) {
+                        closeCalorieCalculatorModal();
+                    }
+                });
+            }
+
+            const manualAddModal = document.getElementById('manualAddModal');
+            if (manualAddModal) {
+                manualAddModal.addEventListener('click', (e) => {
+                    if (e.target === manualAddModal) {
+                        closeManualAddModal();
+                    }
+                });
+            }
+
+            // Keyboard Escape dismiss listener
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (recipeModal && !recipeModal.classList.contains('hidden')) {
+                        closeRecipeModal();
+                    }
+                    if (calorieModal && !calorieModal.classList.contains('hidden')) {
+                        closeCalorieCalculatorModal();
+                    }
+                    if (manualAddModal && !manualAddModal.classList.contains('hidden')) {
+                        closeManualAddModal();
+                    }
+                }
+            });
 
             // Auto-restore active generated state from browser storage if present
             try {
@@ -2629,6 +3550,7 @@
                                 baseItemName: slotData.baseItem ? slotData.baseItem.name : null,
                                 subItemName: slotData.subItem ? slotData.subItem.name : null,
                                 vegItemName: slotData.vegItem ? slotData.vegItem.name : null,
+                                portions: slotData.portions || { base: 100, sub: 100, veg: 100 },
                                 calories: slotData.calories,
                                 protein: slotData.protein,
                                 carbs: slotData.carbs,
@@ -2643,6 +3565,7 @@
                         serializedDay.snacks = dayData.snacks.map(snack => ({
                             title: snack.title,
                             baseItemName: snack.baseItem ? snack.baseItem.name : null,
+                            portions: snack.portions || { base: 100 },
                             calories: snack.calories,
                             protein: snack.protein,
                             carbs: snack.carbs,
@@ -2660,6 +3583,7 @@
                 const mealFreqVal = document.getElementById('mealFrequency').value;
                 const snackFreqVal = document.getElementById('snackFrequency').value;
                 const prepStrategyVal = document.getElementById('prepStrategy').value;
+                const dailyCalTargetVal = parseInt(document.getElementById('dailyCalorieTarget').value);
 
                 return {
                     id: this.generateUUID(),
@@ -2673,6 +3597,8 @@
                         mealFrequency: mealFreqVal,
                         snackFrequency: snackFreqVal,
                         weeklyBudget: sliderVal,
+                        dailyCalorieTarget: dailyCalTargetVal,
+                        activeFitnessGoal: activeFitnessGoal,
                         prepStrategy: prepStrategyVal,
                         theme: ThemeManager.currentTheme
                     },
@@ -2706,6 +3632,14 @@
                         document.getElementById('weeklyBudget').value = snapshot.settings.weeklyBudget;
                         updateBudgetDisplay();
                     }
+                    if (document.getElementById('dailyCalorieTarget') && typeof snapshot.settings.dailyCalorieTarget !== 'undefined') {
+                        document.getElementById('dailyCalorieTarget').value = snapshot.settings.dailyCalorieTarget;
+                        const display = document.getElementById('calorieDisplay');
+                        if (display) {
+                            display.innerText = `${parseInt(snapshot.settings.dailyCalorieTarget).toLocaleString()} kcal`;
+                        }
+                    }
+                    activeFitnessGoal = snapshot.settings.activeFitnessGoal || 'loss';
                 }
 
                 const restoredPlan = {};
@@ -2722,6 +3656,7 @@
                                 baseItem: rawDatabase.find(i => i.name === slotData.baseItemName) || null,
                                 subItem: rawDatabase.find(i => i.name === slotData.subItemName) || null,
                                 vegItem: rawDatabase.find(i => i.name === slotData.vegItemName) || null,
+                                portions: slotData.portions || { base: 100, sub: 100, veg: 100 },
                                 calories: slotData.calories,
                                 protein: slotData.protein,
                                 carbs: slotData.carbs,
@@ -2736,6 +3671,7 @@
                         restoredDay.snacks = dayData.snacks.map(snack => ({
                             title: snack.title,
                             baseItem: rawDatabase.find(i => i.name === snack.baseItemName) || null,
+                            portions: snack.portions || { base: 100 },
                             calories: snack.calories,
                             protein: snack.protein,
                             carbs: snack.carbs,
